@@ -44,9 +44,10 @@ public class JwtUtils {
                 .signWith(getSignInKey())
                 .compact();
 
+        // Mainly used if your system will be integrated with Mobile UI
         Cookie cookie = new Cookie(tokenType.name(), token);
         cookie.setHttpOnly(true);
-        cookie.setSecure(false); // local || production -> make it as 'true' -> valid https, will not accept http
+        cookie.setSecure(false); // for local development \\ for production -> make it as 'true' -> valid https, will not accept from http
         cookie.setPath("/");
         cookie.setMaxAge((int) EXPIRATION_TIME);
         // cookie.setAttribute("SameSite", "None");
@@ -64,6 +65,7 @@ public class JwtUtils {
         return null;
     }
 
+    // Mainly used for logout
     public void removeTokenFromCookie(HttpServletResponse response, Token tokenType) {
         Cookie cookie = new Cookie(tokenType.name(), null);
         cookie.setPath("/");

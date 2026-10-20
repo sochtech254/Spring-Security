@@ -43,7 +43,7 @@ public class JwtFilter extends OncePerRequestFilter {
             token = header.substring(7);
         }
 
-        // log.info("Token received in JWTFilter: {}", token);
+        log.info("Token received in JWTFilter: {}", token); // to be commented out
 
         if (token == null) {
             filterChain.doFilter(request, response);

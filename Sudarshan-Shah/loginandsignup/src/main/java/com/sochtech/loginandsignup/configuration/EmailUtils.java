@@ -21,7 +21,7 @@ public class EmailUtils {
         MimeMessageHelper helper = new MimeMessageHelper(message, true,  "UTF-8");
 
         helper.setTo(mailBody.to());
-        helper.setFrom("YOUR EMAIL");
+        helper.setFrom("YOUR_EMAIL");
         helper.setSubject(mailBody.subject());
         helper.setText(mailBody.text(), true); // set to true for HTML content
 

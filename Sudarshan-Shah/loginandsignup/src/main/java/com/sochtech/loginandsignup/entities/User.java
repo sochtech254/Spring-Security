@@ -20,6 +20,8 @@ import java.util.List;
 @ToString
 public class User implements UserDetails {
 
+    Roles roles;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long userId;
@@ -33,8 +35,8 @@ public class User implements UserDetails {
     @Column(nullable = false)
     private String email;
 
-    @Column(length =  100, nullable = false)
-    private String refreshToken;
+   @Column(name = "refresh_token", nullable = true, length =  100)
+   private String refreshToken;
 
     private String verifyCode;
 
@@ -43,7 +45,7 @@ public class User implements UserDetails {
     private Boolean isVerified;
 
     @Column(nullable = false)
-    private String role =  "USER";
+    private String role = String.valueOf(Roles.USER);
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
